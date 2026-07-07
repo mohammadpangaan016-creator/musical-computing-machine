@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.typing{
+font-size:50px;
+font-weight:bold;
+color:white;
+white-space:nowrap;
+overflow:hidden;
+border-right:4px solid white;
+width:0;
+animation:typing 4s steps(14,end) forwards,
+blink .7s infinite;
+margin-bottom:40px;
+}
+
+@keyframes typing{
+from{width:0;}
+to{width:360px;}
+}
+
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+.gift{
+position:relative;
+width:180px;
+height:180px;
+cursor:pointer;
+transition:.5s;
+}
+
+.box{
+width:180px;
+height:120px;
+background:#ff4d6d;
+position:absolute;
+bottom:0;
+border-radius:10px;
+}
+
+.lid{
+width:180px;
+height:40px;
+background:#ff758f;
+position:absolute;
+top:20px;
+border-radius:10px;
+transition:1s;
+transform-origin:left;
+}
+
+.ribbonV{
+position:absolute;
+width:25px;
+height:180px;
+background:white;
+left:78px;
+}
+
+.ribbonH{
+position:absolute;
+width:180px;
+height:25px;
+background:white;
+top:70px;
+}
+
+.message{
+margin-top:40px;
+font-size:35px;
+color:white;
+opacity:0;
+transition:1s;
+text-align:center;
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:45px;
+height:60px;
+border-radius:50%;
+animation:float 8s linear infinite;
+}
+
+.balloon:after{
+content:'';
+position:absolute;
+width:2px;
+height:50px;
+background:white;
+left:22px;
+top:60px;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-120vh);
+}
+}
+
+.confetti{
+position:absolute;
+width:8px;
+height:18px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100vh) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(720deg);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="typing">🎉 Happy Birthday! 🎉</div>
+
+<div class="gift" onclick="openGift()">
+<div class="lid" id="lid"></div>
+<div class="box"></div>
+<div class="ribbonV"></div>
+<div class="ribbonH"></div>
+</div>
+
+<div class="message" id="msg">
+🎂 Wishing You Happiness,<br>
+Success, Love, and Good Health! ❤️
+</div>
+
+<audio id="music">
+<source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function openGift(){
+
+document.getElementById("lid").style.transform="rotate(-130deg)";
+document.getElementById("msg").style.opacity="1";
+
+document.getElementById("music").play();
+
+}
+
+for(let i=0;i<15;i++){
+
+let b=document.createElement("div");
+b.className="balloon";
+b.style.left=Math.random()*100+"vw";
+b.style.background=`hsl(${Math.random()*360},90%,60%)`;
+b.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(b);
+
+}
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+c.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(c);
+
+}
+
+</script>
+
+</body>
+</html>
